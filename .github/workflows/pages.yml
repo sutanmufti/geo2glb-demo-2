@@ -37,7 +37,9 @@ jobs:
         run: |
           mkdir -p _site
           geo2glb --create-viewer -o _site
-          if ls data_geojson/*.geojson data_geojson/*.json >/dev/null 2>&1; then
+          shopt -s nullglob
+          inputs=(data_geojson/*.geojson data_geojson/*.json)
+          if (( ${#inputs[@]} )); then
             geo2glb ./data_geojson -o _site/default.glb --log build.log
           else
             echo "::warning::data_geojson has no GeoJSON yet, publishing the viewer without a model"
