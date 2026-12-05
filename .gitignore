@@ -1,0 +1,41 @@
+# --- geo2glb ---
+# The data that gets published is data_geojson/ (and data_geopackage/model.gpkg).
+# Everything below is local working state.
+
+# QGIS projects and their side files
+*.qgz
+*.qgs
+*.qgs~
+*.qgz~
+*.qgd
+*_attachments.zip
+
+# GeoPackage / SQLite / SpatiaLite side files (written while QGIS has the file open)
+*.gpkg-wal
+*.gpkg-shm
+*.gpkg-journal
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal
+*.db-wal
+*.db-shm
+*.db-journal
+
+# GDAL side files
+*.aux.xml
+*.ovr
+
+# Editor locks and backups
+*.lock
+*~
+
+# Built locally; the GitHub workflow builds the published model itself
+*.glb
+_site/
+build.log
+.build_log
+
+# OS and Python
+.DS_Store
+Thumbs.db
+__pycache__/

@@ -1,0 +1,62 @@
+# Written by geo2glb --bootstrap. Builds data_geojson/ into a 3D model and
+# publishes it with the viewer on GitHub Pages.
+# One-off setup on GitHub: Settings > Pages > Build and deployment > Source: GitHub Actions.
+name: Build and deploy model
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data_geojson/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:  # also allows a manual run from the Actions tab
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+
+      - name: Install geo2glb
+        run: pip install "geo2glb==0.1.1"
+
+      - name: Build model and viewer
+        run: |
+          mkdir -p _site
+          geo2glb --create-viewer -o _site
+          if ls data_geojson/*.geojson data_geojson/*.json >/dev/null 2>&1; then
+            geo2glb ./data_geojson -o _site/default.glb --log build.log
+          else
+            echo "::warning::data_geojson has no GeoJSON yet, publishing the viewer without a model"
+          fi
+
+      - name: Show build log
+        if: always()
+        run: cat build.log 2>/dev/null || true
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

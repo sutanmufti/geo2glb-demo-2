@@ -1,0 +1,12 @@
+{
+"type": "FeatureCollection",
+"name": "points",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "name": null, "type": null, "colour": null, "height": null, "size": null }, "geometry": { "type": "Point", "coordinates": [ 107.625178455144237, -6.918667938055574 ] } },
+{ "type": "Feature", "properties": { "name": null, "type": null, "colour": null, "height": null, "size": null }, "geometry": { "type": "Point", "coordinates": [ 107.625230035541918, -6.918923961970094 ] } },
+{ "type": "Feature", "properties": { "name": null, "type": null, "colour": null, "height": null, "size": null }, "geometry": { "type": "Point", "coordinates": [ 107.625246764319527, -6.919018759978903 ] } },
+{ "type": "Feature", "properties": { "name": null, "type": null, "colour": null, "height": null, "size": null }, "geometry": { "type": "Point", "coordinates": [ 107.62536177466572, -6.919020835847496 ] } },
+{ "type": "Feature", "properties": { "name": null, "type": null, "colour": null, "height": null, "size": null }, "geometry": { "type": "Point", "coordinates": [ 107.625067626992461, -6.919003536942276 ] } }
+]
+}
