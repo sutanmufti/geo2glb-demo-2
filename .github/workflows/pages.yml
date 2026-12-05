@@ -31,7 +31,7 @@ jobs:
           python-version: "3.13"
 
       - name: Install geo2glb
-        run: pip install "geo2glb==0.1.1"
+        run: pip install "geo2glb==0.1.2"
 
       - name: Build model and viewer
         run: |
